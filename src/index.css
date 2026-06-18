@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #020408;
+    --bg-secondary: #060d14;
+    --bg-tertiary: #0a1628;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --accent: #00d4ff;
+    --accent-glow: rgba(0, 212, 255, 0.3);
+  }
+
+  .light {
+    --bg-primary: #f0f9ff;
+    --bg-secondary: #e0f2fe;
+    --bg-tertiary: #bae6fd;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent: #0284c7;
+    --accent-glow: rgba(2, 132, 199, 0.3);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 212, 255, 0.3) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.5);
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    background-color: #020408;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body.light {
+    background-color: #f0f9ff;
+    color: #0f172a;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl;
+  }
+
+  .glass-card-dark {
+    @apply bg-black/40 backdrop-blur-md border border-cyan-500/20 rounded-xl;
+  }
+
+  .cyber-border {
+    @apply border border-cyan-500/30 shadow-[0_0_10px_rgba(0,212,255,0.1)];
+  }
+
+  .cyber-border-hover {
+    @apply hover:border-cyan-400/60 hover:shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300;
+  }
+
+  .neon-text {
+    @apply text-cyan-400;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.8), 0 0 20px rgba(0, 212, 255, 0.4);
+  }
+
+  .neon-green {
+    @apply text-emerald-400;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+  }
+
+  .neon-red {
+    @apply text-red-400;
+    text-shadow: 0 0 10px rgba(255, 51, 102, 0.8);
+  }
+
+  .cyber-button {
+    @apply px-4 py-2 bg-cyan-500/10 border border-cyan-500/40 text-cyan-400 rounded-lg 
+           hover:bg-cyan-500/20 hover:border-cyan-400 hover:shadow-[0_0_15px_rgba(0,212,255,0.3)]
+           transition-all duration-200 font-medium text-sm;
+  }
+
+  .cyber-button-primary {
+    @apply px-4 py-2 bg-cyan-500 text-dark-900 rounded-lg font-semibold text-sm
+           hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(0,212,255,0.5)]
+           transition-all duration-200;
+  }
+
+  .status-online {
+    @apply w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(0,255,136,0.8)];
+  }
+
+  .status-offline {
+    @apply w-2 h-2 rounded-full bg-red-400 shadow-[0_0_6px_rgba(255,51,102,0.8)];
+  }
+
+  .status-warning {
+    @apply w-2 h-2 rounded-full bg-yellow-400 shadow-[0_0_6px_rgba(255,204,0,0.8)];
+  }
+
+  .command-block {
+    @apply bg-black/60 border border-cyan-500/20 rounded-lg p-4 font-mono text-sm text-cyan-300;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           text-slate-400 hover:text-cyan-300 hover:bg-cyan-500/10 
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .sidebar-item-active {
+    @apply text-cyan-300 bg-cyan-500/15 border-r-2 border-cyan-400 shadow-[inset_0_0_20px_rgba(0,212,255,0.05)];
+  }
+
+  .kpi-card {
+    @apply glass-card-dark p-5 cyber-border cyber-border-hover transition-all duration-300 cursor-default;
+  }
+
+  .section-header {
+    @apply text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2;
+  }
+
+  .tag {
+    @apply px-2 py-0.5 text-xs rounded-full font-medium;
+  }
+
+  .input-cyber {
+    @apply bg-dark-700/50 border border-cyan-500/30 rounded-lg px-3 py-2 text-sm text-slate-200 
+           placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30
+           transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-radial-glow {
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,212,255,0.08) 0%, transparent 60%);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Particle canvas */
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scan line effect */
+.scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.3), transparent);
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Custom checkbox */
+input[type="checkbox"] {
+  accent-color: #00d4ff;
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  border-radius: 0.75rem;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 0.75rem;
+  background: linear-gradient(45deg, rgba(0,212,255,0.3), rgba(0,255,136,0.1), rgba(0,212,255,0.3));
+  background-size: 200% 200%;
+  animation: dataFlow 4s linear infinite;
+  z-index: -1;
+}
+
+/* Terminal blinking cursor */
+.blink-cursor::after {
+  content: '|';
+  animation: blink 1s infinite;
+  color: #00d4ff;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Light mode overrides */
+.light .glass-card-dark {
+  @apply bg-white/70 border-blue-200/60;
+}
+
+.light .command-block {
+  @apply bg-slate-100 border-blue-200 text-blue-800;
+}
+
+.light .sidebar-item {
+  @apply text-slate-600 hover:text-blue-600 hover:bg-blue-50;
+}
+
+.light .sidebar-item-active {
+  @apply text-blue-600 bg-blue-50 border-blue-500;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 px-2 py-1 text-xs text-white bg-gray-900 rounded shadow-lg pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap;
+}
